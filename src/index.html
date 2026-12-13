@@ -112,7 +112,9 @@ section.on { display: block; animation: rise .9s ease both; }
 
 .mfoot { display: flex; justify-content: center; margin-top: 16px; }
 .medal {
-  font-family: "Hafs"; color: var(--gold); font-size: 20px;
+  /* normale arabische Schrift: die Quran-Schrift würde die Ziffern als Versmarken zeichnen */
+  font-family: "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", "Amiri", "Traditional Arabic", "Arabic Typesetting", "Segoe UI", sans-serif;
+  color: var(--gold); font-size: 19px; font-weight: 600; padding: 0 8px;
   min-width: 46px; height: 46px; line-height: 46px; text-align: center;
   border: 1px solid var(--gold-soft); border-radius: 50%;
   box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--gold-faint);

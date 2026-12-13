@@ -1,7 +1,7 @@
 {
   "name": "mizan",
   "productName": "Mizan",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Mizan – eine Seite des Quran pro Tag: Arabisch, Deutsch (Bubenheim & Elyas) und ein kurzer Tafsir.",
   "main": "src/main.js",
   "license": "MIT",
