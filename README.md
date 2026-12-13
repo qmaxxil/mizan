@@ -9,7 +9,7 @@ Die App öffnet sich beim ersten Aufwachen oder Anmelden des Tages (ein neuer Ta
 1. **Die arabische Seite** des Madani-Mushaf (604 Seiten) in der Uthmani-Hafs-Schrift.
    Darunter die Knöpfe „Gelesen“ und „Nicht gelesen“.
 2. **Die deutsche Übersetzung** von Bubenheim & Elyas, Vers für Vers.
-3. **Einen kurzen Tafsir** zu einem Vers der Seite – aus schiitischer Sicht, vor allem nach Ṭabāṭabāʾīs *al-Mīzān*, immer mit Quelle –, dazu ein Wort von **Imam ʿAlī** aus *Nahj al-Balāgha* und den Hinweis auf die Seite von morgen.
+3. **Einen kurzen Tafsir** zu einem Vers der Seite – vor allem nach Ṭabāṭabāʾīs *al-Mīzān*, immer mit Quelle –, dazu ein Wort von **Imam ʿAlī** aus *Nahj al-Balāgha* und den Hinweis auf die Seite von morgen.
 
 Weitere Regeln:
 
