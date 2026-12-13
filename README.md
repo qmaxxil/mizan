@@ -1,0 +1,80 @@
+# Mizan
+
+**Eine Seite des Quran pro Tag** – würdevoll, ruhig, ohne Ablenkung.
+
+*Mīzān* heißt „Waage“ – und erinnert an *al-Mīzān fī tafsīr al-Qurʾān* von ʿAllāma Ṭabāṭabāʾī, auf dem die kurzen Tafsir-Texte dieser App beruhen.
+
+Die App öffnet sich beim ersten Aufwachen oder Anmelden des Tages (ein neuer Tag beginnt um 4 Uhr) und zeigt:
+
+1. **Die arabische Seite** des Madani-Mushaf (604 Seiten) in der Uthmani-Hafs-Schrift.
+   Darunter die Knöpfe „Gelesen“ und „Nicht gelesen“.
+2. **Die deutsche Übersetzung** von Bubenheim & Elyas, Vers für Vers.
+3. **Einen kurzen Tafsir** zu einem Vers der Seite – aus schiitischer Sicht, vor allem nach Ṭabāṭabāʾīs *al-Mīzān*, immer mit Quelle –, dazu ein Wort von **Imam ʿAlī** aus *Nahj al-Balāgha* und den Hinweis auf die Seite von morgen.
+
+Weitere Regeln:
+
+- Wird das Fenster vor dem Ende geschlossen, kommt eine Erinnerung; ein Klick darauf öffnet die Seite wieder (bis 4 Uhr morgens).
+- „Nicht gelesen“ beendet den Tag – morgen kommt dieselbe Seite noch einmal.
+- „Seite wählen“ (oben links, nur vor „Gelesen“) springt zu einer beliebigen Seite.
+- Nach Seite 604 beginnt der Quran wieder bei Seite 1.
+- Wer sich eine Mindest-Lesezeit wünscht, setzt in `src/main.js` den Wert `UNLOCK_SECONDS` (z. B. `180` für 3 Minuten).
+- Strg/Cmd **+** / **−** / **0** vergrößert, verkleinert oder setzt die Schrift zurück.
+- Die App läuft unauffällig im Hintergrund (Symbol in der Menü- bzw. Taskleiste). Dort lässt sich der Autostart ausschalten und die App beenden.
+
+## Herunterladen
+
+Fertige Dateien gibt es unter **[Releases](../../releases)**:
+
+| System | Datei |
+| --- | --- |
+| macOS (Apple Silicon, M1–M4) | `Mizan-…-mac-arm64.dmg` |
+| macOS (Intel) | `Mizan-…-mac-x64.dmg` |
+| Windows 10/11 | `Mizan-…-win-x64.exe` |
+| Linux | `Mizan-…-linux-x86_64.AppImage` |
+
+Beim **ersten Start** braucht die App Internet: Sie lädt die Quran-Schrift sowie Text und Übersetzung der Seiten von [quran.com](https://quran.com) und speichert sie. Danach reicht es, ab und zu online zu sein (sie lädt jeweils zwei Wochen im Voraus).
+
+### Hinweise zum ersten Öffnen
+
+Die App ist nicht bei Apple oder Microsoft kostenpflichtig signiert. Deshalb warnt das System einmalig:
+
+- **macOS:** DMG öffnen, die App in „Programme“ ziehen. Meldet macOS, die App sei „beschädigt“ oder „nicht verifiziert“, einmal im Terminal ausführen:
+  ```bash
+  xattr -cr /Applications/Mizan.app
+  ```
+  Danach normal öffnen.
+- **Windows:** Bei „Der Computer wurde durch Windows geschützt“ auf **Weitere Informationen → Trotzdem ausführen** klicken.
+- **Linux:** Datei ausführbar machen und starten:
+  ```bash
+  chmod +x Mizan-*.AppImage && ./Mizan-*.AppImage
+  ```
+  Die App trägt sich selbst in den Autostart ein (`~/.config/autostart`). Auf Linux gibt es kein Signal für das Entsperren des Bildschirms; die App reagiert dort auf das Aufwachen aus dem Ruhezustand und prüft zusätzlich jede Minute, ob ein neuer Tag begonnen hat.
+
+## Selbst bauen
+
+Voraussetzung: [Node.js](https://nodejs.org) 20 oder neuer.
+
+```bash
+npm install
+npm start          # App starten
+npm run test-start # Testmodus: eigener Datenordner, ohne Autostart
+npm run dist       # Installationsdatei für das eigene System bauen (Ordner dist/)
+```
+
+Ein neues Release entsteht automatisch über GitHub Actions, sobald ein Versions-Tag hochgeladen wird:
+
+```bash
+git tag v1.0.0 && git push --tags
+```
+
+## Inhalt und Quellen
+
+- **Quran-Text** (Uthmani Hafs, QPC) und **Übersetzung** von Frank Bubenheim und Nadeem Elyas werden zur Laufzeit über die öffentliche [quran.com-API](https://api-docs.quran.foundation) geladen und **nicht** mit diesem Projekt verteilt. Die Rechte an der Übersetzung liegen bei ihren Herausgebern.
+- Die **Quran-Schrift** „KFGQPC Uthmanic Script Hafs“ (King Fahd Glorious Quran Printing Complex) wird ebenfalls zur Laufzeit von der Quran Foundation geladen.
+- Die **Tafsir-Texte** (`data/tafsir.json`) sind eigene, kurze Zusammenfassungen nach bestem Wissen, vor allem nach Ṭabāṭabāʾīs *al-Mīzān*; die Quellen sind jeweils angegeben. Sie ersetzen kein Studium der Originale – Hinweise auf Fehler sind willkommen.
+- Die **Zitate von Imam ʿAlī** (`data/zitate.json`) sind eigene deutsche Wiedergaben aus *Nahj al-Balāgha* mit Angabe der Nummer.
+- Die deutschen **Surennamen** (`data/chapters.json`) sind eigene Übertragungen.
+
+## Lizenz
+
+Der Programmcode und die eigenen Texte in `data/` stehen unter der [MIT-Lizenz](LICENSE).

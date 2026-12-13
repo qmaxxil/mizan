@@ -1,0 +1,89 @@
+{
+  "name": "mizan",
+  "productName": "Mizan",
+  "version": "1.0.0",
+  "description": "Mizan – eine Seite des Quran pro Tag: Arabisch, Deutsch (Bubenheim & Elyas) und ein kurzer Tafsir aus schiitischer Sicht.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "author": "Mizan",
+  "scripts": {
+    "start": "electron .",
+    "test-start": "QD_TEST=1 electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.mizan.quran",
+    "productName": "Mizan",
+    "artifactName": "Mizan-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "src/**",
+      "data/**",
+      "build/icon.png",
+      "build/tray*.png",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "qmaxxil",
+      "repo": "mizan",
+      "releaseType": "release"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.lifestyle",
+      "extendInfo": {
+        "LSUIElement": true
+      },
+      "identity": null
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Mizan"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "mizan",
+      "category": "Education",
+      "synopsis": "Eine Seite des Quran pro Tag"
+    },
+    "afterPack": "build/adhoc-sign.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qmaxxil/mizan.git"
+  }
+}

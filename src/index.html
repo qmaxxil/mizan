@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src file:; img-src data:">
+<title>Mizan</title>
+<style>
+
+:root {
+  --bg: #1a2729;
+  --bg-deep: #142022;
+  --panel: #1e2d2f;
+  --line: #34474a;
+  --line-soft: #2a3b3d;
+  --gold: #d6bc72;
+  --gold-soft: rgba(214, 188, 114, .55);
+  --gold-faint: rgba(214, 188, 114, .18);
+  --red: #e2674c;
+  --text: #ecefec;
+  --muted: #a9b5b3;
+  --faint: #7d8c8a;
+  --sans: -apple-system, "SF Pro Text", "Segoe UI", "Helvetica Neue", "Noto Sans", Ubuntu, sans-serif;
+  --serif: "Iowan Old Style", "Palatino", "Palatino Linotype", "Book Antiqua", Georgia, "Noto Serif", "DejaVu Serif", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(214,188,114,.07), transparent 55%),
+    radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.35), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 34px 34px 60px; }
+section { display: none; }
+section.on { display: block; animation: rise .9s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Mushaf-Seite ---------- */
+.mushaf {
+  position: relative;
+  border: 1px solid var(--gold-soft);
+  border-radius: 6px;
+  padding: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,.015), rgba(0,0,0,.08));
+  box-shadow: 0 30px 80px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.2);
+}
+.mushaf-inner {
+  position: relative;
+  border: 1px solid var(--gold-faint);
+  border-radius: 3px;
+  padding: 26px 46px 30px;
+}
+.corner { position: absolute; width: 46px; height: 46px; color: var(--gold); opacity: .8; }
+.corner.tl { top: 3px; left: 3px; }
+.corner.tr { top: 3px; right: 3px; transform: scaleX(-1); }
+.corner.bl { bottom: 3px; left: 3px; transform: scaleY(-1); }
+.corner.br { bottom: 3px; right: 3px; transform: scale(-1,-1); }
+
+.mhead {
+  display: flex; justify-content: space-between; align-items: center;
+  direction: rtl;
+  font-family: "Hafs"; color: var(--gold); font-size: 22px;
+  padding: 0 4px 12px; margin-bottom: 18px;
+  border-bottom: 1px solid var(--gold-faint);
+}
+.mhead #hDe { direction: ltr; font-family: var(--serif); font-size: 19px; letter-spacing: .02em; }
+.mhead .mid { width: 9px; height: 9px; border: 1px solid var(--gold-soft); transform: rotate(45deg); }
+
+.ar {
+  direction: rtl;
+  font-family: "Hafs";
+  font-size: 34px;
+  line-height: 2.25;
+  text-align: justify;
+  text-align-last: center;
+  color: var(--text);
+  word-spacing: 2px;
+}
+.ar .n { color: var(--red); font-size: .92em; padding: 0 2px; white-space: nowrap; }
+
+.surah-head {
+  direction: rtl;
+  margin: 18px auto 10px;
+  max-width: 560px;
+  position: relative;
+  text-align: center;
+  font-family: "Hafs";
+  color: var(--gold);
+  font-size: 30px;
+  line-height: 1.9;
+  border: 1px solid var(--gold-soft);
+  outline: 1px solid var(--gold-faint);
+  outline-offset: 4px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, rgba(214,188,114,.06), transparent);
+}
+.surah-head::before, .surah-head::after {
+  content: ""; position: absolute; top: 50%; width: 12px; height: 12px;
+  border: 1px solid var(--gold); background: var(--bg); transform: translateY(-50%) rotate(45deg);
+}
+.surah-head::before { right: -7px; } .surah-head::after { left: -7px; }
+.bism { direction: rtl; text-align: center; font-family: "Hafs"; font-size: 30px; color: var(--text); margin: 4px 0 6px; }
+
+.mfoot { display: flex; justify-content: center; margin-top: 16px; }
+.medal {
+  font-family: "Hafs"; color: var(--gold); font-size: 20px;
+  min-width: 46px; height: 46px; line-height: 46px; text-align: center;
+  border: 1px solid var(--gold-soft); border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--gold-faint);
+}
+
+/* Unauffälliges "Gehe zu" */
+.goto {
+  position: absolute; top: -26px; left: 2px; z-index: 2;
+  font-size: 11px; letter-spacing: .08em; color: var(--faint); opacity: .35;
+  cursor: pointer; transition: opacity .3s;
+  background: none; border: none; font-family: var(--sans); padding: 2px 4px;
+}
+.goto:hover { opacity: .75; }
+.goto-box {
+  display: none; position: absolute; top: -34px; left: 0; z-index: 3;
+  background: var(--bg-deep); border: 1px solid var(--line); border-radius: 8px; padding: 8px;
+  gap: 6px; align-items: center;
+}
+.goto-box.on { display: flex; }
+.goto-box input {
+  width: 74px; background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 8px; font-size: 14px; outline: none; user-select: text; -webkit-user-select: text;
+}
+.goto-box button { font-size: 12px; padding: 6px 10px; }
+
+/* ---------- Buttons ---------- */
+.actions {
+  display: flex; justify-content: center; gap: 16px; margin: 34px 0 6px;
+  min-height: 52px;
+}
+.actions.locked { visibility: hidden; }
+.actions.reveal { animation: rise 1.2s ease both; }
+button {
+  font-family: var(--sans); cursor: pointer; border-radius: 26px;
+  font-size: 16px; font-weight: 600; padding: 13px 30px; letter-spacing: .01em;
+  transition: transform .15s, background .2s, border-color .2s;
+}
+button:active { transform: scale(.97); }
+.btn-gold { background: var(--gold); color: #1a2422; border: 1px solid var(--gold); }
+.btn-gold:hover { background: #e2ca85; }
+.btn-line { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn-line:hover { border-color: var(--red); }
+
+/* ---------- Trenner ---------- */
+.divider {
+  display: flex; align-items: center; gap: 14px; margin: 50px 0 30px;
+  color: var(--gold); font-size: 15px; letter-spacing: .04em;
+}
+.divider::before, .divider::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
+
+/* ---------- Deutsche Seite ---------- */
+.de-surah {
+  text-align: center; margin: 26px 0 22px;
+}
+.de-surah .name { font-family: var(--serif); font-size: 26px; color: var(--gold); letter-spacing: .02em; }
+.de-surah .sub { font-size: 13px; color: var(--muted); margin-top: 4px; letter-spacing: .06em; }
+.de-surah .orn { color: var(--gold-soft); font-size: 12px; letter-spacing: .6em; margin-top: 8px; }
+.verse {
+  display: flex; gap: 22px; padding: 20px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.verse:last-of-type { border-bottom: none; }
+.vnum {
+  flex: 0 0 auto; width: 46px; height: 34px; border: 1px solid var(--line); border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--red); font-weight: 600; font-size: 15px;
+}
+.vtext { font-size: 19px; line-height: 1.65; color: var(--text); }
+.credit { color: var(--muted); font-size: 14px; margin: 14px 0 0 68px; }
+
+/* ---------- Abschluss ---------- */
+.final { text-align: center; }
+.study {
+  text-align: left; max-width: 760px; margin: 0 auto;
+  border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px;
+  background: rgba(0,0,0,.08);
+}
+.label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); opacity: .85; margin-bottom: 6px; }
+.study p { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.study p.main { color: var(--text); }
+.study .src { font-size: 12px; color: var(--faint); margin: 0; }
+.study .vref { color: var(--red); font-weight: 600; }
+
+
+.quote { margin: 58px auto 0; max-width: 640px; }
+.quote .text { font-family: var(--serif); font-size: 19px; line-height: 1.6; color: var(--text); }
+.quote .who { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+.err { text-align: center; color: var(--muted); font-size: 16px; line-height: 1.6; padding: 40px 10px; }
+.err button { margin-top: 18px; }
+.tomorrow { margin-top: 54px; font-size: 13px; color: var(--faint); letter-spacing: .05em; }
+.tomorrow b { color: var(--gold); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Arabisch -->
+  <section id="s-ar">
+    <div class="mushaf">
+      <button class="goto" id="gotoBtn" title="Seite wählen">Seite wählen</button>
+      <div class="goto-box" id="gotoBox">
+        <input id="gotoInput" type="number" min="1" max="604" placeholder="1–604">
+        <button class="btn-gold" id="gotoOk">Öffnen</button>
+        <button class="btn-line" id="gotoCancel">✕</button>
+      </div>
+      <div class="mushaf-inner">
+        <svg class="corner tl" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 30 V8 a6 6 0 0 1 6-6 H30"/><path d="M8 22 V12 a4 4 0 0 1 4-4 H22"/><path d="M14 14 l5 0 l0 5 l-5 0 z" transform="rotate(45 16.5 16.5)"/></svg>
+        <svg class="corner tr" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 30 V8 a6 6 0 0 1 6-6 H30"/><path d="M8 22 V12 a4 4 0 0 1 4-4 H22"/><path d="M14 14 l5 0 l0 5 l-5 0 z" transform="rotate(45 16.5 16.5)"/></svg>
+        <svg class="corner bl" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 30 V8 a6 6 0 0 1 6-6 H30"/><path d="M8 22 V12 a4 4 0 0 1 4-4 H22"/><path d="M14 14 l5 0 l0 5 l-5 0 z" transform="rotate(45 16.5 16.5)"/></svg>
+        <svg class="corner br" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 30 V8 a6 6 0 0 1 6-6 H30"/><path d="M8 22 V12 a4 4 0 0 1 4-4 H22"/><path d="M14 14 l5 0 l0 5 l-5 0 z" transform="rotate(45 16.5 16.5)"/></svg>
+        <div class="mhead"><span id="hSurah"></span><span class="mid"></span><span id="hDe"></span></div>
+        <div id="arBody"></div>
+        <div class="mfoot"><div class="medal" id="hPage"></div></div>
+      </div>
+    </div>
+    <div class="actions locked" id="arActions">
+      <button class="btn-line" id="btnNot">Nicht gelesen</button>
+      <button class="btn-gold" id="btnRead">Gelesen</button>
+    </div>
+  </section>
+
+  <!-- Deutsch -->
+  <section id="s-de">
+    <div class="divider" id="deDivider"></div>
+    <div id="deBody"></div>
+    <div class="credit">— Bubenheim &amp; Elyas</div>
+    <div class="actions" id="deActions">
+      <button class="btn-gold" id="btnNext">Weiter</button>
+    </div>
+  </section>
+
+  <!-- Abschluss -->
+  <section id="s-fin" class="final">
+    <div class="divider">✦</div>
+    <div class="study" id="study"></div>
+    <div class="quote" id="quote"></div>
+    <div class="tomorrow" id="tomorrow"></div>
+    <div class="actions"><button class="btn-line" id="btnClose">Schließen</button></div>
+  </section>
+
+</div>
+<script>
+const AR = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const post = (action, extra = {}) => {
+  const msg = Object.assign({ action }, extra);
+  if (window.qd) window.qd.post(msg); else console.log("post", msg);
+};
+const BISM = "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ";
+
+let current = null;
+let fontLoaded = false;
+
+function renderArabic(p) {
+  const ch = p.chapters;
+  const first = p.verses[0];
+  $("hSurah").textContent = "سُورَةُ " + ch[first.s].ar;
+  $("hDe").textContent = ch[first.s].de;
+  $("hPage").textContent = AR(p.page);
+  let html = "", para = [];
+  const flush = () => { if (para.length) { html += `<div class="ar">${para.join(" ")}</div>`; para = []; } };
+  for (const v of p.verses) {
+    if (v.a === 1) {
+      flush();
+      html += `<div class="surah-head">سُورَةُ ${esc(ch[v.s].ar)}</div>`;
+      if (v.s !== 1 && v.s !== 9) html += `<div class="bism">${BISM}</div>`;
+    }
+    para.push(`${esc(v.ar)}&nbsp;<span class="n">${esc(v.n)}</span>`);
+  }
+  flush();
+  $("arBody").innerHTML = html;
+}
+
+function renderGerman(p) {
+  const ch = p.chapters;
+  $("deDivider").textContent = "• Seite " + p.page + " •";
+  let html = "";
+  for (const v of p.verses) {
+    if (v.a === 1) {
+      html += `<div class="de-surah"><div class="name">${esc(ch[v.s].tr)}</div>
+               <div class="sub">Sure ${v.s} · ${esc(ch[v.s].de)}</div><div class="orn">✦ ✦ ✦</div></div>`;
+    }
+    html += `<div class="verse"><div class="vnum">${v.a}</div><div class="vtext">${esc(v.de)}</div></div>`;
+  }
+  $("deBody").innerHTML = html;
+}
+
+function renderFinal(p) {
+  const t = p.tafsir;
+  $("study").innerHTML = t ? `
+      <div class="label">Worum es auf dieser Seite geht</div>
+      <p>${esc(t.thema)}</p>
+      <div class="label">Tafsir <span class="vref">· ${esc(t.vers)}</span></div>
+      <p class="main">${esc(t.tafsir)}</p>
+      <div class="label">Lehre</div>
+      <p>${esc(t.lehre)}</p>
+      <p class="src">Quelle: ${esc(t.quelle)}</p>`
+    : `<p class="src">Für diese Seite ist noch kein Tafsir hinterlegt.</p>`;
+  $("study").style.display = "";
+
+  const q = p.quote;
+  $("quote").innerHTML = q ? `<div class="text">„${esc(q.de)}“</div><div class="who">Imam ʿAlī (a.s.) · ${esc(q.q)}</div>` : "";
+  $("tomorrow").innerHTML = `Morgen: <b>Seite ${p.nextPage}</b>`;
+}
+
+// Wird von der App aufgerufen
+window.QD = {
+  render(p, scrollTo) {
+    current = p;
+    if (p.fontUrl && !fontLoaded) {
+      const st = document.createElement("style");
+      st.textContent = `@font-face { font-family: "Hafs"; src: url("${p.fontUrl}") format("woff2"); }`;
+      document.head.appendChild(st); fontLoaded = true;
+    }
+    if (p.error) {
+      $("s-ar").classList.add("on"); $("s-de").classList.remove("on"); $("s-fin").classList.remove("on");
+      $("hSurah").textContent = ""; $("hDe").textContent = ""; $("hPage").textContent = AR(p.page);
+      $("arBody").innerHTML = `<div class="err">${esc(p.error)}<br><button class="btn-gold" id="btnRetry">Erneut versuchen</button></div>`;
+      $("btnRetry").onclick = () => post("retry");
+      $("arActions").style.display = "none";
+      return;
+    }
+    renderArabic(p);
+    $("s-ar").classList.add("on");
+    const showDe = p.stage === "german" || p.stage === "final";
+    const showFin = p.stage === "final";
+    $("arActions").style.display = showDe ? "none" : "";
+    $("gotoBtn").style.display = showDe ? "none" : "";
+    if (showDe) { renderGerman(p); $("s-de").classList.add("on"); } else $("s-de").classList.remove("on");
+    $("deActions").style.display = showFin ? "none" : "";
+    if (showFin) { renderFinal(p); $("s-fin").classList.add("on"); } else $("s-fin").classList.remove("on");
+    if (!showDe) {
+      $("arActions").classList.toggle("locked", !p.unlocked);
+    }
+    requestAnimationFrame(() => {
+      if (scrollTo) { const el = $(scrollTo); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else window.scrollTo({ top: 0 });
+    });
+  },
+  unlock() {
+    const a = $("arActions");
+    if (!a.classList.contains("locked")) return;
+    a.classList.remove("locked"); a.classList.add("reveal");
+  }
+};
+
+$("btnRead").onclick = () => post("read");
+$("btnNot").onclick  = () => post("notread");
+$("btnNext").onclick = () => post("next");
+$("btnClose").onclick = () => post("close");
+
+$("gotoBtn").onclick = () => { $("gotoBox").classList.add("on"); $("gotoInput").value = ""; $("gotoInput").focus(); };
+$("gotoCancel").onclick = () => $("gotoBox").classList.remove("on");
+const doGoto = () => {
+  const n = parseInt($("gotoInput").value, 10);
+  if (n >= 1 && n <= 604) { $("gotoBox").classList.remove("on"); post("goto", { page: n }); }
+  else $("gotoInput").style.borderColor = "var(--red)";
+};
+$("gotoOk").onclick = doGoto;
+$("gotoInput").addEventListener("keydown", e => { if (e.key === "Enter") doGoto(); if (e.key === "Escape") $("gotoBox").classList.remove("on"); });
+
+post("ready");
+</script>
+</body>
+</html>
