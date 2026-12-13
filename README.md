@@ -2,7 +2,9 @@
 
 **Eine Seite des Quran pro Tag** – würdevoll, ruhig, ohne Ablenkung.
 
-*Mīzān* heißt „Waage“ – und erinnert an *al-Mīzān fī tafsīr al-Qurʾān* von ʿAllāma Ṭabāṭabāʾī, auf dem die kurzen Tafsir-Texte dieser App beruhen.
+Ich bin Student und sitze fast täglich am Rechner. 
+Gleichzeitig möchte ich den Koran aber nicht vernachlässigen. 
+Vor einiger Zeit habe ich gemerkt: Wenn ich vor jeder Lerneinheit kurz eine Seite samt Übersetzung lese, kostet mich das kaum Zeit – aber die wichtigste Tat des Tages ist schon mal erledigt. Genau aus diesem Gedanken ist diese kleine App entstanden. Ich hoffe dass sie euch so sehr hilft wie auch mir. 
 
 Die App öffnet sich beim ersten Aufwachen oder Anmelden des Tages (ein neuer Tag beginnt um 4 Uhr) und zeigt:
 
