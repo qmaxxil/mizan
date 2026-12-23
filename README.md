@@ -15,6 +15,8 @@ Arabisch, Deutsch (Bubenheim & Elyas) und ein kurzer Tafsir.
 ![Kostenlos](https://img.shields.io/badge/kostenlos-ohne%20Werbung-30D158?style=flat-square)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-3a3a3c?style=flat-square)](LICENSE)
 
+<img src="docs/titel.png" alt="Mizan zeigt eine Seite des Quran in Uthmani-Schrift mit Surenname" width="700">
+
 </div>
 
 Ich bin Student und sitze fast täglich am Rechner. 
@@ -28,6 +30,8 @@ Vor einiger Zeit habe ich gemerkt: Wenn ich vor jeder Lerneinheit kurz eine Seit
 3. Fertig. Ab jetzt öffnet sich Mizan jeden Tag von selbst mit der nächsten Seite.
 
 ## Was die App zeigt
+
+<div align="center"><img src="docs/ablauf.png" alt="Die drei Stufen: arabische Seite, deutsche Übersetzung, Tafsir mit Zitat" width="900"></div>
 
 Die App öffnet sich beim ersten Aufwachen oder Anmelden des Tages (ein neuer Tag beginnt um 4 Uhr) und zeigt:
 
