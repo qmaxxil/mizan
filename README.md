@@ -1,10 +1,33 @@
+<div align="center">
+
+<img src="build/icon.png" alt="Mizan" width="120">
+
 # Mizan
 
-**Eine Seite des Quran pro Tag** – würdevoll, ruhig, ohne Ablenkung.
+**Eine Seite des Quran pro Tag** – würdevoll, ruhig, ohne Ablenkung.<br>
+Arabisch, Deutsch (Bubenheim & Elyas) und ein kurzer Tafsir.
+
+[![Herunterladen](https://img.shields.io/github/v/release/qmaxxil/mizan?label=Herunterladen&style=for-the-badge&color=1F7A5A&labelColor=1c1c1e)](https://github.com/qmaxxil/mizan/releases/latest)
+
+![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-3a3a3c?style=flat-square&logo=apple&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%2F11-3a3a3c?style=flat-square)
+![Linux](https://img.shields.io/badge/Linux-AppImage-3a3a3c?style=flat-square&logo=linux&logoColor=white)
+![Kostenlos](https://img.shields.io/badge/kostenlos-ohne%20Werbung-30D158?style=flat-square)
+[![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-3a3a3c?style=flat-square)](LICENSE)
+
+</div>
 
 Ich bin Student und sitze fast täglich am Rechner. 
 Gleichzeitig möchte ich den Koran aber nicht vernachlässigen. 
 Vor einiger Zeit habe ich gemerkt: Wenn ich vor jeder Lerneinheit kurz eine Seite samt Übersetzung lese, kostet mich das kaum Zeit – aber die wichtigste Tat des Tages ist schon mal erledigt. Genau aus diesem Gedanken ist diese kleine App entstanden. Ich hoffe dass sie euch so sehr hilft wie auch mir. 
+
+## In 3 Schritten loslegen
+
+1. **[Neueste Version herunterladen](https://github.com/qmaxxil/mizan/releases/latest)** für dein System (siehe [Herunterladen](#herunterladen)).
+2. Installieren und einmal öffnen. Warnt das System beim ersten Mal, hilft der passende [Hinweis](#hinweise-zum-ersten-öffnen).
+3. Fertig. Ab jetzt öffnet sich Mizan jeden Tag von selbst mit der nächsten Seite.
+
+## Was die App zeigt
 
 Die App öffnet sich beim ersten Aufwachen oder Anmelden des Tages (ein neuer Tag beginnt um 4 Uhr) und zeigt:
 
@@ -51,6 +74,20 @@ Die App ist nicht bei Apple oder Microsoft kostenpflichtig signiert. Deshalb war
   chmod +x Mizan-*.AppImage && ./Mizan-*.AppImage
   ```
   Die App trägt sich selbst in den Autostart ein (`~/.config/autostart`). Auf Linux gibt es kein Signal für das Entsperren des Bildschirms; die App reagiert dort auf das Aufwachen aus dem Ruhezustand und prüft zusätzlich jede Minute, ob ein neuer Tag begonnen hat.
+
+## Häufige Fragen
+
+**Brauche ich Internet?**<br>
+Nur beim ersten Start und danach ab und zu: Die App lädt die Seiten jeweils zwei Wochen im Voraus.
+
+**Ich habe eine Seite verpasst.**<br>
+Kein Problem: Mit „Nicht gelesen“ kommt dieselbe Seite morgen noch einmal. Über „Seite wählen“ springst du zu jeder beliebigen Seite.
+
+**Wie schalte ich den Autostart aus?**<br>
+Über das Symbol in der Menü- bzw. Taskleiste.
+
+**Kostet das etwas?**<br>
+Nein. Keine Werbung, kein Konto, kein Abo.
 
 ## Selbst bauen
 
